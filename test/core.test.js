@@ -58,3 +58,29 @@ test('prova: cabeçalho repetido, alternativas em várias linhas e lista no enun
 test('prova numerada sem a palavra questão', () => { const r = C.parseExam('1. Primeira pergunta da prova?\nA) x\nB) y\n2. Segunda pergunta da prova?\nA) x\nB) y', ''); assert.deepEqual(r.map(x => x.n), [1, 2]); });
 test('cartões do Anki', () => assert.deepEqual(C.parseCards('#separator:tab\nfrente<br>x\t<b>verso</b>\na;b'), [{ front: 'frente\nx', back: 'verso' }, { front: 'a', back: 'b' }]));
 test('conteúdo inicial aponta para temas que existem', () => { D.STARTER_CARDS.concat(D.STARTER_QUESTIONS).forEach(x => assert.ok(C.TOPIC[x.topic], x.topic)); D.STARTER_QUESTIONS.forEach(x => assert.ok(x.options[x.answer])); });
+
+test('o que mais cai: conta por banca e edição, ignora questão própria', () => {
+  const s = state(); const e = (id, t, board, year) => q(id, t, { exam: true, board, year });
+  s.questions = [e('1', 'cm.sep', 'enare', 2025), e('2', 'cm.sep', 'enare', 2024), e('3', 'go.hpp', 'enare', 2025), e('4', null, 'enare', 2025), e('5', 'cm.ic', 'usp-sp', 2025), q('6', 'cm.ic', { board: 'enare' })];
+  const r = C.incidence(s, ['enare']); assert.equal(r.total, 4); assert.equal(r.known, 3); assert.equal(r.exams, 2);
+  assert.deepEqual([r.topics[0].id, r.topics[0].n, r.topics[0].exams], ['cm.sep', 2, 2]); assert.ok(Math.abs(r.topics.at(-1).cum - 100) < 1e-9); assert.equal(C.incidence(s, []).known, 0);
+});
+test('habilidades sugeridas pelo texto', () => {
+  const g = stem => C.guessAbilities({ stem }).map(a => a.t);
+  assert.deepEqual(g('Mulher de 70 anos com fraqueza. Potássio de 7,8 mEq/L no exame. Qual é a primeira medida?'), ['diagnostico', 'exame', 'conduta']);
+  assert.ok(g('O desfecho ocorreu em 10% e 6% dos grupos. Qual é o NNT?').includes('calculo'));
+  assert.deepEqual(g('Sobre o SUS, assinale a alternativa correta:'), ['conceito']);
+  D.STARTER_QUESTIONS.forEach(x => assert.ok(C.abilitiesOf(x).length >= 1));
+  assert.deepEqual(C.abilitiesOf({ stem: 'x', abilities: [{ t: 'conduta', name: 'Dose' }] }), [{ t: 'conduta', name: 'Dose' }]);
+});
+test('avaliar habilidades define a confiança e aponta o ponto fraco do tema', () => {
+  const s = state(), x = q('a', 'cm.dhe', { stem: 'Mulher com potássio de 7,8 mEq/L. Qual a conduta?' }), a = { qid: 'a', topic: 'cm.dhe', correct: true, date: DAY, ts: 1 };
+  s.questions = [x]; s.attempts = [a]; C.rateAbility(a, x, 'all', 'seguro'); assert.equal(a.conf, 'seguro'); assert.equal(C.weakAbilities(s).length, 0);
+  C.rateAbility(a, x, a.sk.findIndex(k => k.t === 'conduta'), 'dificuldade'); assert.equal(a.conf, 'dificuldade');
+  assert.deepEqual(C.weakAbilities(s, 'cm.dhe').map(w => w.t), ['conduta']); assert.equal(C.redoDue(s, C.addDays(DAY, 10)).length, 1);
+  a.correct = false; a.conf = null; C.rateAbility(a, x, 0, 'duvida'); assert.equal(a.conf, null);
+});
+test('caderno de erros mostra só o que ainda está errado', () => {
+  const s = state({ questions: [q('a', 'cm.ic'), q('b', 'cm.ic')] }); s.attempts = [{ qid: 'a', correct: false, ts: 1, topic: 'cm.ic', date: DAY }, { qid: 'b', correct: false, ts: 2, topic: 'cm.ic', date: DAY }, { qid: 'a', correct: true, ts: 3, topic: 'cm.ic', date: DAY }];
+  assert.deepEqual(C.openErrors(s).map(e => e.q.id), ['b']);
+});

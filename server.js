@@ -4,9 +4,11 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { execFile } = require('child_process');
+const provas = require('./provas.js');
 
 const PORT = Number(process.env.PORT) || 4780;
-const HOST = '127.0.0.1'; // só este computador enxerga
+// Só este computador enxerga. No Docker o servidor escuta dentro do contêiner, e o compose publica a porta só em 127.0.0.1.
+const HOST = process.env.ROTA_HOST || '127.0.0.1';
 const WEB = path.join(__dirname, 'web');
 const DIR = process.env.ROTA_DADOS || path.join(__dirname, 'dados');
 const FILE = path.join(DIR, 'rota.json');
@@ -46,6 +48,20 @@ function save(text) {
   fs.renameSync(FILE + '.tmp', FILE);
 }
 
+/* Provas oficiais: baixa do Inep em segundo plano; o app funciona enquanto isso e também sem internet. */
+const exams = { running: false, done: 0, total: provas.CAT.provas.length, now: '', failed: [], at: 0 };
+async function fetchExams() {
+  if (exams.running || process.env.ROTA_SEM_PROVAS) return;
+  exams.running = true; exams.at = Date.now();
+  try {
+    const r = await provas.preparar(DIR, s => { exams.done = s.feitas; exams.now = s.nome; });
+    exams.failed = r.falhas;
+    console.log(`Provas oficiais: ${r.provas.length} de ${exams.total}, com ${r.questoes} questões.`);
+    r.falhas.forEach(f => console.log(`  Não entrou ${f.nome}: ${f.erro}`));
+  } catch (e) { exams.failed = [{ nome: 'Provas oficiais', erro: e.message }]; console.log('Provas oficiais:', e.message); }
+  exams.running = false;
+}
+
 const server = http.createServer((req, res) => {
   const send = (code, body, type = 'application/json', extra = {}) => {
     res.writeHead(code, Object.assign({ 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' }, extra));
@@ -82,6 +98,21 @@ const server = http.createServer((req, res) => {
     return send(405, '{"error":"metodo"}');
   }
 
+  if (url === '/api/provas') {
+    if (req.method === 'POST') { if (!origin) return send(403, '{"error":"origin"}'); fetchExams(); return send(202, '{"ok":true}'); }
+    if (req.method !== 'GET') return send(405, '{"error":"metodo"}');
+    // ficou faltando prova (sem internet na hora): tenta de novo quando o app é aberto, no máximo uma vez por minuto
+    if (exams.failed.length && Date.now() - exams.at > 60000) fetchExams();
+    const b = provas.lerBanco(DIR), { running, done, total, now, failed } = exams;
+    return send(200, JSON.stringify({ status: { running, done, total, now, failed }, provas: b?.provas || [], questoes: b?.questoes || [] }));
+  }
+  const pdf = url.match(/^\/api\/provas\/([a-z0-9-]+)\.pdf$/);
+  if (pdf && req.method === 'GET') {
+    const f = provas.pdfDe(DIR, pdf[1]);
+    if (!f) return send(404, '{"error":"prova"}');
+    return fs.readFile(f, (err, buf) => err ? send(404, '{"error":"prova"}') : send(200, buf, 'application/pdf', { 'Cache-Control': 'private, max-age=86400' }));
+  }
+
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(405, '{"error":"metodo"}');
   const file = path.join(WEB, url === '/' ? 'index.html' : url);
   if (!file.startsWith(WEB + path.sep)) return send(403, 'proibido', 'text/plain');
@@ -94,4 +125,6 @@ server.on('error', e => {
   if (e.code === 'EADDRINUSE') { console.log(`A porta ${PORT} já está em uso. Se o Rota já estiver aberto, use ${address}`); open(); process.exitCode = 1; }
   else throw e;
 });
-server.listen(PORT, HOST, () => { console.log(`Rota Residência em ${address}\nDados em ${FILE}\nPara encerrar: Ctrl+C`); open(); });
+server.listen(PORT, HOST, () => { console.log(`Rota Residência em ${address}\nDados em ${FILE}\nPara encerrar: Ctrl+C`); open(); fetchExams(); });
+// o Docker encerra com SIGTERM
+process.on('SIGTERM', () => process.exit(0));

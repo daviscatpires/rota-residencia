@@ -14,15 +14,28 @@
     ['enare', 'ENARE', 'Nacional'], ['enamed', 'ENAMED', 'Nacional'],
     ['usp-sp', 'USP-SP', 'SP'], ['usp-rp', 'USP Ribeirão Preto', 'SP'], ['unicamp', 'UNICAMP', 'SP'], ['unifesp', 'UNIFESP', 'SP'],
     ['sus-sp', 'SUS-SP', 'SP'], ['scmsp', 'Santa Casa de São Paulo', 'SP'], ['hiae', 'Albert Einstein', 'SP'], ['hsl', 'Sírio-Libanês', 'SP'],
-    ['famerp', 'FAMERP', 'SP'], ['unesp', 'UNESP Botucatu', 'SP'],
-    ['psu-mg', 'PSU-MG', 'MG'], ['scmbh', 'Santa Casa de BH', 'MG'],
+    ['famerp', 'FAMERP', 'SP'], ['famema', 'FAMEMA', 'SP'], ['iamspe', 'IAMSPE', 'SP'], ['unitau', 'UNITAU', 'SP'], ['unesp', 'UNESP Botucatu', 'SP'],
+    ['psu-mg', 'PSU-MG', 'MG'], ['ipsemg', 'IPSEMG', 'MG'], ['scmbh', 'Santa Casa de BH', 'MG'],
     ['ufrj', 'UFRJ', 'RJ'], ['uerj', 'UERJ', 'RJ'], ['uff', 'UFF', 'RJ'], ['ses-rj', 'SES-RJ', 'RJ'],
     ['es', 'Espírito Santo', 'ES'],
     ['amrigs', 'AMRIGS', 'RS'], ['hcpa', 'HCPA', 'RS'], ['amp', 'AMP', 'PR'], ['ufpr', 'UFPR', 'PR'], ['ses-sc', 'Santa Catarina', 'SC'],
     ['sus-ba', 'SUS-BA', 'BA'], ['ses-pe', 'SES-PE', 'PE'], ['surce', 'SURCE', 'CE'], ['huol', 'UFRN (HUOL)', 'RN'], ['ses-ma', 'Maranhão', 'MA'],
     ['ses-df', 'SES-DF', 'DF'], ['ses-go', 'SES-GO', 'GO'], ['ufg', 'UFG', 'GO'], ['ufms', 'UFMS', 'MS'], ['ufmt', 'UFMT', 'MT'],
-    ['psu-pa', 'Pará', 'PA'], ['am', 'Amazonas', 'AM']
+    ['psu-pa', 'Pará', 'PA'], ['uepa', 'UEPA', 'PA'], ['ufpa', 'UFPA', 'PA'], ['am', 'Amazonas', 'AM']
   ].map(([id, name, uf]) => ({ id, name, uf }));
+
+  /* Quanto cada área ocupa nas provas de acesso direto de 2022 a 2026, em %, na ordem de AREAS (CM, CIR, PED, GO, PREV).
+     Fonte: levantamento do MedAlvo com 10.018 questões de 20 instituições, calculado em 23/12/2026. */
+  const REF = {
+    url: 'https://medalvo.com.br/blog/o-que-mais-cai-nas-provas-de-residencia/', total: 10018, avg: [31.2, 17.7, 17.1, 19.5, 14.5],
+    boards: {
+      amrigs: [35.1, 16.9, 16.7, 18.5, 12.8], amp: [33.8, 18.7, 13.2, 19.8, 14.5], enare: [36.2, 15.8, 14.0, 19.2, 14.8], famema: [38.1, 15.9, 15.3, 17.1, 13.5],
+      famerp: [28.8, 15.9, 19.1, 21.2, 15.1], hcpa: [34.1, 15.4, 17.5, 21.6, 11.4], iamspe: [28.3, 16.0, 19.3, 22.5, 13.9], ipsemg: [23.8, 17.8, 18.1, 20.6, 19.6],
+      'ses-df': [28.0, 19.7, 18.3, 20.7, 13.3], 'ses-go': [35.4, 20.0, 13.1, 15.9, 15.7], 'ses-pe': [27.1, 17.8, 19.4, 19.6, 16.1], 'ses-rj': [29.8, 20.5, 12.6, 21.5, 15.6],
+      'sus-sp': [30.6, 15.5, 18.0, 20.2, 15.7], uepa: [29.2, 16.9, 19.7, 21.1, 13.1], uerj: [33.3, 24.1, 16.4, 17.8, 8.3], ufpa: [30.8, 19.0, 17.7, 18.8, 13.7],
+      unicamp: [27.9, 19.6, 16.2, 17.6, 18.6], unifesp: [32.4, 17.8, 16.4, 18.3, 15.1], unitau: [27.8, 16.2, 18.8, 19.3, 18.0], 'usp-sp': [29.8, 18.0, 17.8, 19.3, 15.0]
+    }
+  };
 
   /* id | nome | relevância inicial 1-3 | palavras-chave para reconhecer o tema em provas importadas */
   const RAW = {
@@ -129,14 +142,14 @@ hpp|Hemorragia pós-parto|3|hemorragia pos parto,atonia uterina,ocitocina,balao 
 part|Trabalho de parto e parto|3|partograma,trabalho de parto,periodo expulsivo,forceps,distocia,bishop,cesariana,episiotomia,mcroberts
 prem|Prematuridade e rotura de membranas|3|parto prematuro,prematuridade,tocolise,betametasona,rotura prematura,amniorrexe,corioamnionite,nifedipina
 infg|Infecções na gestação|3|sifilis na gestacao,toxoplasmose na gestacao,hiv na gestacao,penicilina benzatina,estreptococo,bacteriuria assintomatica
-vit|Vitalidade fetal e crescimento|2|cardiotocografia,desaceleracao,doppler,perfil biofisico,restricao de crescimento,oligoamnio
+vit|Vitalidade fetal e crescimento|3|cardiotocografia,desaceleracao,doppler,perfil biofisico,restricao de crescimento,oligoamnio
 gem|Gemelaridade e outras situações|1|gemelar,gestacao multipla,transfusao feto fetal,polidramnio
 puer|Puerpério|2|puerperio,infeccao puerperal,endometrite,mastite,loquios
 sua|Sangramento uterino anormal e miomas|3|sangramento uterino anormal,mioma,leiomioma,adenomiose,menorragia,histerectomia
 amen|Amenorreia e SOP|2|amenorreia,ovarios policisticos,hirsutismo,hiperprolactinemia,anovulacao,rotterdam
 endo|Endometriose e dor pélvica|2|endometriose,dismenorreia,dor pelvica cronica,dispareunia
 cont|Contracepção|3|anticoncepcional,contracepcao,diu,dispositivo intrauterino,contraceptivo,implante subdermico,levonorgestrel
-clim|Climatério e osteoporose|2|climaterio,menopausa,terapia hormonal,fogachos,osteoporose
+clim|Climatério e osteoporose|3|climaterio,menopausa,terapia hormonal,fogachos,osteoporose
 vulv|Vulvovaginites e ISTs|3|vaginose bacteriana,candidiase,tricomoniase,corrimento,clue cells,cancro,herpes genital,sifilis
 dip|Doença inflamatória pélvica|2|doenca inflamatoria pelvica,abscesso tubo ovariano,cervicite,mobilizacao do colo
 colo|Câncer de colo e HPV|3|cancer de colo,colpocitologia,colposcopia,hpv,nic,papanicolau,asc us,lsil,hsil
@@ -243,7 +256,41 @@ prev.indi|Relação entre incidência e prevalência|Prevalência ≈ incidênci
     ['go.hpp', 'Após parto vaginal, a paciente apresenta sangramento volumoso, com útero amolecido e acima da cicatriz umbilical. Qual é a causa mais provável?', ['Laceração de trajeto', 'Atonia uterina', 'Coagulopatia', 'Inversão uterina'], 1, 'Útero amolecido e subinvoluído indica atonia, a causa mais comum. A conduta começa com massagem uterina e uterotônicos.'],
     ['prev.diag', 'Um teste com sensibilidade de 90% e especificidade de 90% é aplicado em 1.000 pessoas, das quais 100 têm a doença. Qual é o valor preditivo positivo?', ['10%', '50%', '81%', '90%'], 1, 'Verdadeiros positivos: 90. Falsos positivos: 10% de 900 = 90. VPP = 90 / 180 = 50%.'],
     ['prev.asso', 'Em um ensaio clínico, o desfecho ocorreu em 10% do grupo controle e em 6% do grupo tratado. Qual é o NNT?', ['4', '10', '25', '40'], 2, 'Redução absoluta de risco = 10% − 6% = 4%. NNT = 1 / 0,04 = 25.'],
-    ['prev.estu', 'Pesquisadores selecionam 200 pessoas com uma doença rara e 400 sem a doença, e investigam exposições passadas. Qual é o desenho e a medida de associação?', ['Coorte; risco relativo', 'Caso-controle; odds ratio', 'Transversal; razão de prevalência', 'Ensaio clínico; NNT'], 1, 'O estudo parte do desfecho e olha para a exposição passada: caso-controle, cuja medida é o odds ratio.']
+    ['prev.estu', 'Pesquisadores selecionam 200 pessoas com uma doença rara e 400 sem a doença, e investigam exposições passadas. Qual é o desenho e a medida de associação?', ['Coorte; risco relativo', 'Caso-controle; odds ratio', 'Transversal; razão de prevalência', 'Ensaio clínico; NNT'], 1, 'O estudo parte do desfecho e olha para a exposição passada: caso-controle, cuja medida é o odds ratio.'],
+    ['cm.sca', 'Homem de 55 anos com dor torácica há 2 horas. ECG com supradesnivelamento de ST em DII, DIII e aVF. PA 88 × 60 mmHg, turgência jugular e pulmões limpos. Qual medicamento deve ser evitado?', ['Ácido acetilsalicílico', 'Nitrato', 'Heparina', 'Estatina'], 1, 'Infarto inferior com hipotensão, turgência jugular e pulmões limpos sugere acometimento do ventrículo direito. Nitrato reduz a pré-carga e pode agravar a hipotensão.'],
+    ['cm.pac', 'Mulher de 72 anos com pneumonia está confusa, com FR de 32 irpm, PA 104 × 70 mmHg e ureia de 60 mg/dL. Qual é o escore CURB-65?', ['1', '2', '3', '4'], 3, 'Soma um ponto cada: confusão, ureia elevada, FR a partir de 30 e idade a partir de 65 anos. A pressão não pontua. Total de 4, com indicação de internação e avaliação para UTI.'],
+    ['cm.avc', 'Homem de 66 anos com hemiparesia direita e afasia há 2 horas. Tomografia sem hemorragia, PA 200 × 115 mmHg, sem outra contraindicação à trombólise. Qual é a conduta?', ['Trombolisar sem tratar a pressão', 'Contraindicar a trombólise de forma definitiva', 'Reduzir a pressão para menos de 185 × 110 mmHg e então trombolisar', 'Iniciar anticoagulação plena'], 2, 'Pressão acima de 185 × 110 mmHg precisa ser reduzida antes do trombolítico. Se o controle for obtido dentro da janela, o tratamento pode ser feito.'],
+    ['cm.tir', 'Mulher de 32 anos com perda de peso, palpitações, bócio difuso e exoftalmia. TSH suprimido e T4 livre elevado. Qual exame confirma a causa?', ['Anticorpo antirreceptor de TSH (TRAb)', 'Tireoglobulina', 'Calcitonina', 'T3 reverso'], 0, 'O quadro é de doença de Graves. O TRAb é o anticorpo que estimula o receptor de TSH e confirma a etiologia.'],
+    ['cm.sep', 'Homem de 60 anos com choque séptico de foco pulmonar já recebeu antibiótico e 30 mL/kg de cristaloide. A pressão arterial média segue em 54 mmHg. Qual é o próximo passo?', ['Dopamina em dose renal', 'Noradrenalina', 'Dobutamina isolada', 'Bicarbonato de sódio'], 1, 'Com hipotensão persistente após volume, o vasopressor de primeira escolha é a noradrenalina, com alvo inicial de pressão média de 65 mmHg.'],
+    ['cm.hiv', 'Homem de 35 anos com HIV e CD4 de 60 células/mm³ tem cefaleia e febre há duas semanas. Liquor com tinta da China positiva. Qual é o tratamento de indução preferencial?', ['Fluconazol isolado', 'Sulfadiazina e pirimetamina', 'Ceftriaxona e ampicilina', 'Anfotericina B e flucitosina'], 3, 'O achado é de meningite criptocócica. A indução usa anfotericina B, de preferência lipossomal, com flucitosina. A pressão intracraniana também precisa ser controlada.'],
+    ['cir.atls', 'Vítima de colisão chega com Glasgow 7, respiração ruidosa e PA 130 × 80 mmHg. Qual é a prioridade?', ['Tomografia de crânio', 'Acesso venoso central', 'Via aérea definitiva com restrição da coluna cervical', 'Radiografia de tórax'], 2, 'Glasgow de 8 ou menos indica via aérea definitiva. Ela vem antes dos exames, mantendo a proteção da coluna cervical.'],
+    ['cir.tabd', 'Pedestre atropelado segue com PA 80 × 50 mmHg após a reposição inicial. FAST com líquido livre no abdome. Qual é a conduta?', ['Laparotomia de emergência', 'Tomografia com contraste', 'Observação em UTI', 'Repetir o FAST em 6 horas'], 0, 'Trauma contuso com instabilidade e FAST positivo indica laparotomia. Tomografia é para o paciente estável.'],
+    ['cir.apen', 'Gestante de 20 semanas com dor na fossa ilíaca direita, náuseas e febre baixa. Qual é o primeiro exame de imagem?', ['Tomografia com contraste', 'Ultrassonografia', 'Radiografia de abdome', 'Colonoscopia'], 1, 'Na gestante com suspeita de apendicite, a ultrassonografia vem primeiro. Se não for conclusiva, a ressonância é a opção seguinte.'],
+    ['cir.hda', 'Homem com cirrose chega com hematêmese volumosa. Além de estabilizar, o que deve ser iniciado antes da endoscopia?', ['Betabloqueador', 'Vitamina K isolada', 'Ácido tranexâmico de rotina', 'Vasoconstritor esplâncnico e antibiótico profilático'], 3, 'Na suspeita de sangramento por varizes, terlipressina, octreotida ou somatostatina começa logo, junto com antibiótico profilático. O betabloqueador fica para a prevenção, não para o sangramento ativo.'],
+    ['cir.obst', 'Homem de 78 anos, acamado, com distensão importante e parada de evacuação. Radiografia com imagem em grão de café. Sem peritonite. Qual é a conduta inicial?', ['Colectomia total de urgência', 'Laxante oral', 'Descompressão endoscópica', 'Alta com dieta líquida'], 2, 'A imagem é de volvo de sigmoide. Sem sinais de isquemia ou peritonite, a primeira medida é a descompressão endoscópica. A cirurgia é programada depois, pelo risco de recorrência.'],
+    ['cir.quei', 'Adulto de 70 kg com queimadura de segundo grau em 30% da superfície corporal. Pela fórmula de Parkland, com 4 mL/kg por % queimado, quanto volume deve receber nas primeiras 8 horas após a queimadura?', ['2.100 mL', '4.200 mL', '6.300 mL', '8.400 mL'], 1, '4 × 70 × 30 = 8.400 mL em 24 horas. Metade, 4.200 mL, vai nas primeiras 8 horas, contadas a partir da queimadura. Protocolos mais recentes de trauma usam 2 mL/kg por %, então leia qual fórmula o enunciado pede.'],
+    ['cir.cped', 'Lactente de 5 semanas com vômitos não biliosos em jato após as mamadas e massa palpável no epigástrio. Qual distúrbio é esperado?', ['Alcalose metabólica hipoclorêmica', 'Acidose metabólica com ânion gap aumentado', 'Acidose respiratória', 'Alcalose respiratória'], 0, 'O quadro é de estenose hipertrófica do piloro. A perda de ácido clorídrico pelos vômitos leva à alcalose metabólica hipoclorêmica, que deve ser corrigida antes da cirurgia.'],
+    ['ped.kaw', 'Menino de 3 anos com febre há 6 dias, conjuntivite sem secreção, lábios fissurados, exantema, edema de mãos e linfonodo cervical aumentado. Qual é o tratamento?', ['Penicilina benzatina', 'Aciclovir', 'Imunoglobulina intravenosa e ácido acetilsalicílico', 'Apenas antitérmico'], 2, 'Os critérios são de doença de Kawasaki. A imunoglobulina, de preferência nos primeiros 10 dias, reduz o risco de aneurisma coronariano.'],
+    ['ped.diar', 'Criança de 2 anos com diarreia está irritada, com olhos fundos, bebe avidamente e tem sinal da prega que desaparece lentamente. Qual é a conduta?', ['Orientar soro oral em casa e liberar', 'Soro oral na unidade de saúde, com reavaliação', 'Hidratação venosa rápida imediata', 'Suspender a alimentação por 24 horas'], 1, 'Há desidratação sem sinais de gravidade: plano B, com soro de reidratação oral no serviço e reavaliação. O plano C é para desidratação grave.'],
+    ['ped.exan', 'Lactente de 10 meses teve febre alta por 3 dias, com bom estado geral. A febre cessou e surgiu exantema no tronco. Qual é o diagnóstico mais provável?', ['Sarampo', 'Escarlatina', 'Eritema infeccioso', 'Exantema súbito'], 3, 'Exantema que aparece quando a febre desaparece é típico do exantema súbito, causado principalmente pelo herpes-vírus humano 6.'],
+    ['ped.alei', 'Puérpera de 10 dias sente dor ao amamentar e tem fissuras nos mamilos. O bebê abocanha só o bico. Qual é a principal medida?', ['Corrigir a pega e a posição', 'Suspender a amamentação', 'Trocar por fórmula', 'Usar bico de silicone de rotina'], 0, 'A causa mais comum de fissura é a pega inadequada. Corrigir a técnica trata a causa e mantém a amamentação.'],
+    ['ped.dese', 'Qual das situações é um sinal de alerta para o desenvolvimento?', ['Lactente de 4 meses que não senta sem apoio', 'Lactente de 9 meses que não senta sem apoio', 'Lactente de 10 meses que não anda sozinho', 'Lactente de 6 meses que não faz pinça fina'], 1, 'Espera-se que o lactente sente sem apoio até os 9 meses. As outras situações ainda estão dentro do esperado para a idade.'],
+    ['ped.conv', 'Criança de 18 meses com otite e 39 °C tem crise generalizada de 3 minutos, única, com recuperação completa. Vacinas em dia e sem sinais meníngeos. Qual é a conduta?', ['Fenobarbital contínuo', 'Eletroencefalograma de urgência', 'Tratar a causa da febre e orientar a família', 'Tomografia de crânio'], 2, 'É uma convulsão febril simples. Não exige eletroencefalograma, neuroimagem ou anticonvulsivante contínuo de rotina.'],
+    ['ped.nefp', 'Menino de 4 anos com edema de face e membros, proteinúria intensa, albumina de 1,8 g/dL, pressão normal, sem hematúria e com complemento normal. Qual é a causa mais provável?', ['Glomerulonefrite pós-estreptocócica', 'Nefropatia por IgA', 'Nefrite lúpica', 'Doença por lesões mínimas'], 3, 'Síndrome nefrótica pura nessa idade é, na maioria das vezes, doença por lesões mínimas. O tratamento inicial é com corticoide.'],
+    ['go.sg1', 'Mulher com atraso menstrual de 7 semanas tem dor abdominal intensa, PA 80 × 50 mmHg, beta-hCG positivo, útero vazio e líquido livre na pelve. Qual é a conduta?', ['Tratamento cirúrgico imediato', 'Metotrexato', 'Repetir o beta-hCG em 48 horas', 'Progesterona'], 0, 'Gravidez ectópica rota com instabilidade hemodinâmica exige cirurgia. Metotrexato é opção apenas para casos estáveis e selecionados.'],
+    ['go.pren', 'Gestante de 28 semanas, Rh negativo, com parceiro Rh positivo e Coombs indireto negativo. Qual é a conduta?', ['Nenhuma até o parto', 'Transfusão intrauterina', 'Imunoglobulina anti-D', 'Interromper a gestação'], 2, 'Gestante Rh negativo não sensibilizada recebe imunoglobulina anti-D por volta de 28 semanas. A dose se repete após o parto se o bebê for Rh positivo.'],
+    ['go.dmg', 'Gestante de 9 semanas tem glicemia de jejum de 98 mg/dL na primeira consulta. Como interpretar?', ['Normal', 'Diabetes gestacional', 'Diabetes prévio diagnosticado na gestação', 'Hipoglicemia'], 1, 'Na gestação, jejum entre 92 e 125 mg/dL define diabetes gestacional. A partir de 126 mg/dL, o diagnóstico é de diabetes prévio identificado na gestação.'],
+    ['go.prem', 'Gestante de 29 semanas em trabalho de parto prematuro, com parto previsto para as próximas horas. Qual medicamento é usado para neuroproteção fetal?', ['Nifedipino', 'Progesterona', 'Ampicilina', 'Sulfato de magnésio'], 3, 'O sulfato de magnésio antes do parto muito prematuro reduz o risco de paralisia cerebral. O corticoide é indicado principalmente para a maturação pulmonar.'],
+    ['go.vulv', 'Mulher de 27 anos com corrimento acinzentado de odor fétido. pH vaginal de 5,5 e clue cells na microscopia. Qual é o tratamento?', ['Metronidazol', 'Fluconazol', 'Aciclovir', 'Penicilina benzatina'], 0, 'Os achados são de vaginose bacteriana. O tratamento de escolha é metronidazol, e a parceria não é tratada de rotina.'],
+    ['go.mama', 'Mulher de 52 anos com nódulo mamário de 2 cm, espiculado, classificado como BI-RADS 5. Qual é o próximo passo?', ['Repetir a mamografia em 6 meses', 'Biópsia por agulha grossa', 'Mastectomia sem biópsia', 'Seguimento anual'], 1, 'BI-RADS 5 é altamente sugestivo de malignidade e exige diagnóstico histológico antes do tratamento, em geral por agulha grossa.'],
+    ['go.cont', 'Mulher de 28 anos com enxaqueca com aura quer iniciar contracepção. Qual método é contraindicado?', ['DIU de cobre', 'Implante de etonogestrel', 'Pílula combinada com estrogênio', 'DIU com levonorgestrel'], 2, 'Enxaqueca com aura aumenta o risco de AVC com o uso de estrogênio. É categoria 4 para métodos combinados.'],
+    ['prev.sus', 'Qual norma trata da participação da comunidade na gestão do SUS e das transferências de recursos entre as esferas de governo?', ['Lei 8.080/1990', 'Lei 8.142/1990', 'Decreto 7.508/2011', 'Lei 9.656/1998'], 1, 'A Lei 8.142/1990 institui conselhos e conferências de saúde e trata das transferências intergovernamentais. A Lei 8.080 organiza as ações e os serviços.'],
+    ['prev.nivp', 'Médica decide não pedir uma bateria de exames de rotina a um idoso assintomático, porque o risco de sobrediagnóstico supera o benefício. Qual é o nível de prevenção?', ['Primária', 'Secundária', 'Terciária', 'Quaternária'], 3, 'Prevenção quaternária é proteger a pessoa de intervenções médicas desnecessárias e de seus danos.'],
+    ['prev.vigi', 'Médico atende criança com suspeita de sarampo. Quando deve notificar?', ['Imediatamente, em até 24 horas, já na suspeita', 'Somente após a sorologia', 'Uma vez por semana', 'Apenas se houver óbito'], 0, 'Sarampo é de notificação compulsória imediata, e a suspeita já basta. Esperar a confirmação atrasa o bloqueio vacinal.'],
+    ['prev.obit', 'Homem atropelado morre no hospital 20 dias depois, por sepse decorrente do trauma. Quem emite a declaração de óbito?', ['O médico assistente', 'O diretor clínico', 'O Instituto Médico Legal', 'O Serviço de Verificação de Óbito'], 2, 'A causa básica é externa, mesmo com a morte tardia no hospital. Por isso, o corpo vai ao IML, que emite a declaração.'],
+    ['prev.aps', 'Uma equipe acompanha as mesmas famílias há 12 anos, em diferentes problemas de saúde, com vínculo e confiança. Qual atributo da Atenção Primária está descrito?', ['Acesso de primeiro contato', 'Longitudinalidade', 'Coordenação do cuidado', 'Competência cultural'], 1, 'Longitudinalidade é o acompanhamento ao longo do tempo, com vínculo, independentemente do tipo de problema.'],
+    ['prev.etic', 'Adolescente de 15 anos procura a unidade sozinha para falar de contracepção e pede sigilo. Mostra compreensão e não há sinal de violência ou risco. Qual é a conduta?', ['Recusar o atendimento sem os pais', 'Atender e avisar os pais depois', 'Atender, orientar e manter o sigilo', 'Encaminhar ao Conselho Tutelar'], 2, 'Adolescente com capacidade de compreensão tem direito a atendimento individual e sigilo. A quebra cabe quando há risco à própria pessoa ou a terceiros.'],
+    ['prev.indi', 'Um município teve 1.000 nascidos vivos e 12 óbitos em menores de 1 ano, dos quais 8 antes de 28 dias de vida. Qual é a taxa de mortalidade neonatal por mil nascidos vivos?', ['4', '8', '12', '20'], 1, 'A neonatal conta óbitos de 0 a 27 dias: 8 em 1.000 nascidos vivos. Os 4 restantes formam o componente pós-neonatal, e a mortalidade infantil é 12.']
   ].map(([topic, stem, options, answer, explanation]) => ({ topic, stem, options, answer, explanation }));
 
   const SKILLS = [
@@ -254,6 +301,17 @@ prev.indi|Relação entre incidência e prevalência|Prevalência ≈ incidênci
     ['leitura', 'Li com pressa ou desatenção']
   ].map(([id, name]) => ({ id, name }));
 
-  const DATA = { AREAS, BOARDS, TOPICS, STARTER_CARDS, STARTER_QUESTIONS, SKILLS };
+  /* Habilidades que uma questão pode exigir. O app sugere pelo texto e dá para corrigir em Editar. */
+  const ABILITIES = [
+    ['diagnostico', 'Reconhecer o quadro e fechar o diagnóstico'],
+    ['exame', 'Interpretar os exames'],
+    ['conduta', 'Escolher a conduta'],
+    ['criterio', 'Aplicar critério ou classificação'],
+    ['calculo', 'Fazer o cálculo'],
+    ['prevencao', 'Saber prevenção, rastreamento e fatores de risco'],
+    ['conceito', 'Dominar o conceito']
+  ].map(([id, name]) => ({ id, name }));
+
+  const DATA = { REF, ABILITIES, AREAS, BOARDS, TOPICS, STARTER_CARDS, STARTER_QUESTIONS, SKILLS };
   if (typeof module !== 'undefined' && module.exports) module.exports = DATA; else root.DATA = DATA;
 })(typeof window !== 'undefined' ? window : globalThis);

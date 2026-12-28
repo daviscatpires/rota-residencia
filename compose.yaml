@@ -1,0 +1,25 @@
+# docker compose up -d --wait   →  http://localhost:4780
+name: rota-residencia
+services:
+  app:
+    build: .
+    restart: unless-stopped   # volta sozinho quando o Docker abre
+    # no Linux, se o seu usuário não for o 1000: ROTA_UID=$(id -u) ROTA_GID=$(id -g) docker compose up -d
+    user: "${ROTA_UID:-1000}:${ROTA_GID:-1000}"
+    ports:
+      - "127.0.0.1:${ROTA_PORTA:-4780}:${ROTA_PORTA:-4780}"   # só este computador acessa
+    environment:
+      PORT: ${ROTA_PORTA:-4780}
+      TZ: ${TZ:-America/Sao_Paulo}
+    volumes:
+      - ./dados:/dados   # seus estudos ficam nesta pasta, fora do contêiner
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:'+process.env.PORT+'/').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      start_interval: 1s

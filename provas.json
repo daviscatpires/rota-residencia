@@ -1,0 +1,18 @@
+{
+  "versao": 1,
+  "fonte": "Inep, páginas Provas e Gabaritos do Enamed e do Revalida (gov.br/inep). Conteúdo sob licença CC BY-ND 3.0. As provas não vêm neste repositório: cada instalação baixa os PDFs do próprio Inep.",
+  "base": "https://download.inep.gov.br/",
+  "provas": [
+    { "id": "enamed-2026", "nome": "ENAMED 2026 (mesma prova do Revalida 2026/2)", "board": "enamed", "also": ["enare", "revalida"], "ano": 2026, "prova": "enamed/provas_e_gabaritos/2026_caderno_1.pdf", "gabarito": "enamed/provas_e_gabaritos/2026_gabarito_caderno_1.pdf" },
+    { "id": "enamed-2026-r", "nome": "ENAMED 2026, reaplicação", "board": "enamed", "also": ["enare"], "ano": 2026, "prova": "enamed/provas_e_gabaritos/2026_caderno_1_reaplicacao.pdf", "gabarito": "enamed/provas_e_gabaritos/2026_gabarito_1_reaplicacao.pdf" },
+    { "id": "enamed-2025", "nome": "ENAMED 2025 (mesma prova do Revalida 2025/2)", "board": "enamed", "also": ["enare", "revalida"], "ano": 2025, "prova": "revalida/provas_e_gabaritos/2025_2_caderno_1_preliminar.pdf", "gabarito": "revalida/provas_e_gabaritos/2025_2_gabarito_caderno_1.pdf" },
+    { "id": "revalida-2026-1", "nome": "Revalida 2026/1", "board": "revalida", "ano": 2026, "prova": "revalida/provas_e_gabaritos/2026_1_caderno_1_.pdf", "gabarito": "revalida/provas_e_gabaritos/2026_1_gabarito_definitivo_caderno1.pdf", "gabaritoCifrado": true },
+    { "id": "revalida-2025-1", "nome": "Revalida 2025/1", "board": "revalida", "ano": 2025, "prova": "revalida/provas_e_gabaritos/2025_1_PV_objetiva_regular.pdf", "gabarito": "revalida/provas_e_gabaritos/2025_1_GB_objetiva_definitivo.pdf" },
+    { "id": "revalida-2024-2", "nome": "Revalida 2024/2", "board": "revalida", "ano": 2024, "prova": "revalida/provas_e_gabaritos/2024_2_PV_objetiva_regular.pdf", "gabarito": "revalida/provas_e_gabaritos/2024_2_GB_objetiva.pdf" },
+    { "id": "revalida-2024-1", "nome": "Revalida 2024/1", "board": "revalida", "ano": 2024, "prova": "revalida/provas_e_gabaritos/2024_1_PV_objetiva_regular.pdf", "gabarito": "revalida/provas_e_gabaritos/2024_1_GB_objetiva.pdf" },
+    { "id": "revalida-2023-2", "nome": "Revalida 2023/2", "board": "revalida", "ano": 2023, "prova": "revalida/provas_e_gabaritos/2023_2_PV_objetiva_regular.pdf", "gabarito": "revalida/provas_e_gabaritos/2023_2_GB_objetiva.pdf" },
+    { "id": "revalida-2023-1", "nome": "Revalida 2023/1", "board": "revalida", "ano": 2023, "prova": "revalida/provas_e_gabaritos/2023_1_PV_objetiva_regular.pdf", "gabarito": "revalida/provas_e_gabaritos/2023_1_GB_objetiva_definitivo.pdf" },
+    { "id": "revalida-2022-2", "nome": "Revalida 2022/2", "board": "revalida", "ano": 2022, "prova": "revalida/provas_e_gabaritos/2022-2_PV_objetiva.pdf", "gabarito": "revalida/provas_e_gabaritos/2022-2_GB_objetiva.pdf" },
+    { "id": "revalida-2021", "nome": "Revalida 2021", "board": "revalida", "ano": 2021, "prova": "revalida/provas_e_gabaritos/2021_PV_objetiva_1.pdf", "gabarito": "revalida/provas_e_gabaritos/2021_GB_objetiva_1.pdf" }
+  ]
+}
