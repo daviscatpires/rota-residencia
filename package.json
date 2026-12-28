@@ -1,0 +1,11 @@
+{
+  "name": "rota-residencia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plano de estudos, questões e flashcards para residência médica. Roda só no computador de quem usa.",
+  "scripts": {
+    "start": "node server.js --abrir",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" }
+}
